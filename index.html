@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PETZONE Baia Mare — Programează tuns & spa pentru blănosul tău</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2b22;
+    --linen:#f1e9d8;
+    --linen-2:#e8dcc2;
+    --rust:#b23a2e;
+    --ochre:#c99a3e;
+    --sage:#7c9473;
+    --paper:#faf6ec;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* rope-carved divider, echoes the twisted-rope carving on Maramureș wooden gates */
+  .rope-divider{
+    height:14px;
+    background-image: repeating-linear-gradient(115deg, var(--rust) 0 6px, transparent 6px 12px),
+                       repeating-linear-gradient(65deg, var(--ochre) 0 6px, transparent 6px 12px);
+    background-size: 24px 14px;
+    background-repeat:repeat-x;
+    opacity:0.9;
+  }
+  .rosette{
+    width:56px; height:56px;
+    border-radius:50%;
+    border:3px solid var(--ochre);
+    position:relative;
+    flex-shrink:0;
+  }
+  .rosette::before, .rosette::after{
+    content:"";
+    position:absolute; inset:8px;
+    border-radius:50%;
+    border:2px dashed var(--rust);
+  }
+  .rosette::after{inset:18px; border:2px solid var(--sage); border-style:dotted;}
+
+  /* header */
+  header{
+    background:var(--ink);
+    color:var(--linen);
+    padding:18px 0;
+    position:sticky; top:0; z-index:50;
+    border-bottom:4px solid var(--rust);
+  }
+  header .row{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    letter-spacing:0.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{width:10px; height:10px; border-radius:50%; background:var(--rust);}
+  nav{display:flex; gap:28px; font-size:0.95rem;}
+  nav a{text-decoration:none; opacity:0.85; transition:opacity .2s;}
+  nav a:hover{opacity:1; text-decoration:underline; text-decoration-color:var(--ochre);}
+  .btn{
+    display:inline-block;
+    background:var(--rust);
+    color:var(--paper);
+    font-weight:600;
+    padding:12px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    font-family:'Work Sans', sans-serif;
+    font-size:1rem;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn:hover{background:#8f2d23; transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    border:2px solid var(--linen);
+    color:var(--linen);
+    padding:10px 20px;
+  }
+  .btn-ghost:hover{background:var(--linen); color:var(--ink);}
+
+  /* hero */
+  .hero{
+    padding:72px 0 56px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(201,154,62,0.16), transparent 45%),
+      var(--linen);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:48px; align-items:center;}
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-size:0.85rem; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--rust); font-weight:600; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:28px; height:2px; background:var(--rust);}
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.05;
+  }
+  .hero p.lead{
+    margin-top:20px;
+    font-size:1.15rem;
+    max-width:46ch;
+    color:#3a4536;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:28px; margin-top:40px; flex-wrap:wrap;}
+  .stat b{display:block; font-family:'Fraunces',serif; font-size:1.8rem; color:var(--ink);}
+  .stat span{font-size:0.85rem; color:#5a6553;}
+
+  .hero-card{
+    background:var(--ink);
+    color:var(--linen);
+    border-radius:4px;
+    padding:32px;
+    position:relative;
+  }
+  .hero-card::before{
+    content:"";
+    position:absolute; top:-10px; left:24px; right:24px; height:10px;
+    background-image: repeating-linear-gradient(115deg, var(--ochre) 0 5px, transparent 5px 10px);
+  }
+  .hero-card h3{color:var(--linen); font-size:1.1rem; margin-bottom:16px;}
+  .hero-card .line{
+    display:flex; justify-content:space-between; padding:10px 0;
+    border-bottom:1px solid rgba(241,233,216,0.15);
+    font-size:0.95rem;
+  }
+  .hero-card .line:last-child{border-bottom:none;}
+  .hero-card .line span:first-child{opacity:0.65;}
+
+  /* sections */
+  section{padding:72px 0;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head .eyebrow{color:var(--sage);}
+  .section-head .eyebrow::before{background:var(--sage);}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:56px 1fr; gap:24px; align-items:start;}
+  .about-grid p{max-width:62ch; color:#3a4536; font-size:1.05rem;}
+  .about-grid p + p{margin-top:14px;}
+
+  /* services */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:2px;
+    background:var(--ink);
+    border:2px solid var(--ink);
+  }
+  .service{
+    background:var(--paper);
+    padding:28px 24px;
+    transition:background .2s ease;
+  }
+  .service:hover{background:var(--linen-2);}
+  .service .num{
+    font-family:'Fraunces', serif;
+    font-size:0.85rem;
+    color:var(--rust);
+    letter-spacing:0.08em;
+  }
+  .service h3{font-size:1.15rem; margin-top:8px; margin-bottom:8px;}
+  .service p{font-size:0.92rem; color:#5a6553;}
+
+  /* testimonials */
+  .testimonials{
+    background:var(--ink);
+    color:var(--linen);
+  }
+  .testimonials .section-head .eyebrow{color:var(--ochre);}
+  .testimonials .section-head .eyebrow::before{background:var(--ochre);}
+  .testimonials .section-head h2{color:var(--linen);}
+  .t-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:24px;}
+  .t-card{
+    background:rgba(241,233,216,0.06);
+    border-left:3px solid var(--ochre);
+    padding:24px;
+  }
+  .t-card p{font-size:0.98rem; opacity:0.92;}
+  .t-card .who{margin-top:16px; font-size:0.85rem; color:var(--ochre); font-weight:600;}
+  .rating-badge{
+    display:inline-flex; align-items:center; gap:10px;
+    background:rgba(201,154,62,0.15);
+    border:1px solid var(--ochre);
+    padding:10px 18px;
+    border-radius:2px;
+    margin-bottom:36px;
+    font-size:0.95rem;
+  }
+  .rating-badge b{font-family:'Fraunces',serif; font-size:1.3rem; color:var(--ochre);}
+
+  /* booking */
+  .booking-wrap{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  label{font-size:0.85rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:#5a6553; margin-bottom:6px; display:block;}
+  input, select, textarea{
+    width:100%;
+    padding:12px 14px;
+    border:2px solid #d8cca8;
+    background:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    font-size:1rem;
+    border-radius:2px;
+    color:var(--ink);
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none; border-color:var(--rust);
+  }
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .field{display:flex; flex-direction:column;}
+  .booking-note{
+    background:var(--linen);
+    border:1px solid var(--linen-2);
+    padding:24px;
+    font-size:0.92rem;
+    color:#4a5544;
+    align-self:start;
+  }
+  .booking-note h3{font-size:1rem; margin-bottom:10px;}
+  .booking-note ul{margin-left:18px; margin-top:10px;}
+  .booking-note li{margin-bottom:6px;}
+
+  /* map + contact */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:2px solid var(--ink);}
+  .contact-info{background:var(--ink); color:var(--linen); padding:40px;}
+  .contact-info h2{color:var(--linen); margin-bottom:20px;}
+  .contact-line{display:flex; gap:14px; padding:12px 0; border-bottom:1px solid rgba(241,233,216,0.12); font-size:0.98rem;}
+  .contact-line b{min-width:90px; color:var(--ochre); font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em;}
+  iframe{width:100%; height:100%; min-height:340px; border:0; display:block;}
+
+  footer{
+    background:var(--ink); color:rgba(241,233,216,0.55);
+    padding:32px 0; text-align:center; font-size:0.85rem;
+  }
+  footer strong{color:var(--linen);}
+
+  @media (max-width: 820px){
+    .hero .grid, .booking-wrap, .contact-grid{grid-template-columns:1fr;}
+    nav{display:none;}
+    .row2{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap row">
+    <div class="logo"><span class="dot"></span>PETZONE <span style="font-weight:400; opacity:0.6; font-size:0.9rem;">Baia Mare</span></div>
+    <nav>
+      <a href="#servicii">Servicii</a>
+      <a href="#recenzii">Recenzii</a>
+      <a href="#programare">Programare</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#programare" class="btn btn-ghost">Programează-te</a>
+  </div>
+</header>
+
+<div class="rope-divider"></div>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Frizerie canină · Strada Nicolae Bălcescu 11</div>
+      <h1>Blana lor, îngrijită cu răbdare. Programarea ta, în două minute.</h1>
+      <p class="lead">PETZONE este salonul de toaletaj din Baia Mare unde câinii intră fără să tragă de lesă și ies fără stres — doar curați, tunși și mulțumiți. Alege serviciul, trimite programarea direct pe WhatsApp și gata.</p>
+      <div class="hero-cta">
+        <a href="#programare" class="btn">Programează acum</a>
+        <a href="tel:+40754451993" class="btn btn-ghost" style="border-color:var(--ink); color:var(--ink);">Sună: 0754 451 993</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4.8/5</b><span>rating Google · 31 recenzii</span></div>
+        <div class="stat"><b>Lun–Vin</b><span>9:00 – 17:00</span></div>
+        <div class="stat"><b>897+</b><span>urmăritori pe Facebook</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Program de funcționare</h3>
+      <div class="line"><span>Luni – Vineri</span><span>09:00 – 17:00</span></div>
+      <div class="line"><span>Sâmbătă</span><span>Închis</span></div>
+      <div class="line"><span>Duminică</span><span>Închis</span></div>
+      <div class="line"><span>Adresă</span><span>Str. N. Bălcescu 11</span></div>
+      <div class="line"><span>Telefon</span><span>0754 451 993</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="rope-divider"></div>
+
+<section id="despre">
+  <div class="wrap about-grid">
+    <div class="rosette"></div>
+    <div>
+      <div class="eyebrow" style="color:var(--sage);">Despre salon</div>
+      <h2 style="margin-bottom:18px;">Un salon cunoscut în Baia Mare pentru blândețe, nu doar pentru foarfecă</h2>
+      <p>Clienții patrupezi ai salonului o cunosc bine pe Ingrid: mulți câini intră singuri pe ușă, fără lesă, dornici de programare. E genul de detaliu pe care nu-l poți inventa — arată încredere construită în timp, tuns cu tuns.</p>
+      <p>Recenziile vorbesc despre răbdare și dragoste pentru căței, și despre animale care ies din salon relaxate, nu speriate — îngrijite cu produse profesionale de calitate. Exact genul de reputație pe care o programare online rapidă ar trebui s-o susțină, nu s-o încetinească.</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicii" style="background:var(--linen);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ce poți programa</div>
+      <h2>Servicii de toaletaj</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <div class="num">01</div>
+        <h3>Baie & uscare</h3>
+        <p>Șampon profesional potrivit tipului de blană, uscare completă și periaj.</p>
+      </div>
+      <div class="service">
+        <div class="num">02</div>
+        <h3>Tuns & styling</h3>
+        <p>Tuns clasic sau tuns specific rasei, adaptat formei și temperamentului animalului.</p>
+      </div>
+      <div class="service">
+        <div class="num">03</div>
+        <h3>Igienizare completă</h3>
+        <p>Unghii, urechi, ochi și zonele sensibile — partea de întreținere pe care stăpânii o amână.</p>
+      </div>
+      <div class="service">
+        <div class="num">04</div>
+        <h3>Tratament anti-năpârlire</h3>
+        <p>Periaj în profunzime pentru rasele cu blană deasă, reduce părul lăsat prin casă.</p>
+      </div>
+      <div class="service">
+        <div class="num">05</div>
+        <h3>Tuns rase cu blană specifică</h3>
+        <p>Adaptat pe rasă: caniche, ciobănesc, teckel — fiecare cu tehnica lui de tuns.</p>
+      </div>
+      <div class="service">
+        <div class="num">06</div>
+        <h3>Pachet spa complet</h3>
+        <p>Baie, tuns, styling și igienizare într-o singură programare, pentru zile ocupate.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px; font-size:0.9rem; color:#5a6553;">Prețul depinde de rasă, mărime și starea blănii — se confirmă pe WhatsApp după ce trimiți programarea.</p>
+  </div>
+</section>
+
+<section class="testimonials" id="recenzii">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Recenzii</div>
+      <h2>Ce spun stăpânii</h2>
+    </div>
+    <div class="rating-badge"><b>4.8 ★</b> din 31 de recenzii Google</div>
+    <div class="t-grid">
+      <div class="t-card">
+        <p>„Ingrid e favorita blănoșilor — mulți dintre câinii duși la salon intră singuri, fără lesă, plini de bucurie.”</p>
+        <div class="who">Recenzie Google</div>
+      </div>
+      <div class="t-card">
+        <p>„Servicii de excepție, răbdare și dragoste pentru căței. După tratament, animalele ies relaxate, nu stresate — îngrijite cu produse profesionale.”</p>
+        <div class="who">Recenzie Google</div>
+      </div>
+      <div class="t-card">
+        <p>„Nivel înalt de profesionalism. Felicitări!”</p>
+        <div class="who">Recenzie Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rope-divider"></div>
+
+<section id="programare">
+  <div class="wrap booking-wrap">
+    <div>
+      <div class="section-head">
+        <div class="eyebrow">Programare</div>
+        <h2>Trimite programarea pe WhatsApp</h2>
+      </div>
+      <form id="bookingForm">
+        <div class="row2">
+          <div class="field">
+            <label for="name">Numele tău</label>
+            <input type="text" id="name" required placeholder="Andreea Pop">
+          </div>
+          <div class="field">
+            <label for="phone">Telefon</label>
+            <input type="tel" id="phone" required placeholder="07xx xxx xxx">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="pet">Numele câinelui</label>
+            <input type="text" id="pet" required placeholder="Rex">
+          </div>
+          <div class="field">
+            <label for="species">Rasa</label>
+            <input type="text" id="species" required placeholder="Ciobănesc German">
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">Serviciu dorit</label>
+          <select id="service">
+            <option>Baie & uscare</option>
+            <option>Tuns & styling</option>
+            <option>Igienizare completă</option>
+            <option>Tratament anti-năpârlire</option>
+            <option>Tuns rase cu blană specifică</option>
+            <option>Pachet spa complet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes">Detalii suplimentare (opțional)</label>
+          <textarea id="notes" rows="3" placeholder="Ex: e primul tuns, e agitat cu foarfeca electrică etc."></textarea>
+        </div>
+        <button type="submit" class="btn" style="margin-top:8px;">Trimite programarea pe WhatsApp</button>
+      </form>
+    </div>
+    <div class="booking-note">
+      <h3>Cum funcționează</h3>
+      <p>Nu există cont, nu există parolă. Completezi formularul, apeși butonul, iar telefonul tău deschide WhatsApp cu un mesaj deja scris, trimis direct pe numărul salonului.</p>
+      <ul>
+        <li>Salonul primește serviciul și detaliile animalului dintr-un singur mesaj, apoi vă propune o oră liberă.</li>
+        <li>Confirmarea vine tot pe WhatsApp, ca între oameni, nu printr-un sistem automat rece.</li>
+        <li>Dacă preferi, poți suna direct: <strong>0754 451 993</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding:0;">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Vino pe la salon</h2>
+      <div class="contact-line"><b>Adresă</b><span>Strada Nicolae Bălcescu nr. 11, Baia Mare, 430134</span></div>
+      <div class="contact-line"><b>Telefon</b><span>0754 451 993</span></div>
+      <div class="contact-line"><b>Program</b><span>Luni – Vineri, 09:00 – 17:00</span></div>
+      <div class="contact-line"><b>Facebook</b><span>Salon PetZone Baia Mare</span></div>
+      <p style="margin-top:24px; font-size:0.9rem; opacity:0.75; max-width:38ch;">Parchezi pe stradă, în apropiere de zona centrală — la doi pași dacă tot ești prin oraș.</p>
+    </div>
+    <iframe loading="lazy" src="https://maps.google.com/maps?q=47.6626303,23.5690212&z=16&output=embed" title="Locație PETZONE Baia Mare"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><strong>PETZONE</strong> Baia Mare · Strada Nicolae Bălcescu nr. 11 · 0754 451 993</div>
+</footer>
+
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const pet = document.getElementById('pet').value.trim();
+    const species = document.getElementById('species').value.trim();
+    const service = document.getElementById('service').value;
+    const notes = document.getElementById('notes').value.trim();
+
+    let msg = `Bună! Aș dori o programare la PETZONE.\n`;
+    msg += `Nume: ${name}\n`;
+    msg += `Telefon: ${phone}\n`;
+    msg += `Câine: ${pet} (${species})\n`;
+    msg += `Serviciu: ${service}\n`;
+    if(notes) msg += `Detalii: ${notes}\n`;
+    msg += `Când aveți liber pentru o programare?\n`;
+
+    const salonNumber = "40754451993"; // +40 754 451 993, fără spații/plus, format wa.me
+    const url = `https://wa.me/${salonNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
